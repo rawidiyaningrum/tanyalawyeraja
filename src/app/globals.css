@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-serif: 'Source Serif 4 Variable', Georgia, Cambria, 'Times New Roman', serif;
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ink: #0b132b;
+  --paper: #faf9f6;
+  --gold: #9b7428;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #c5a880;
+  color: #060b14;
+}
+
+a,
+button,
+input,
+textarea,
+select {
+  outline-color: #9b7428;
+}
+
+:focus-visible {
+  outline: 2px solid #9b7428;
+  outline-offset: 3px;
+}
+
+@layer components {
+  .container-legal {
+    @apply mx-auto w-full max-w-[1180px] px-5 sm:px-8 lg:px-10;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-700;
+  }
+
+  .rule-gold {
+    @apply h-px w-10 bg-gold-600;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-legal-900 px-6 py-3.5 text-[13px] font-semibold uppercase tracking-[0.12em] text-sand-50 transition-colors duration-200 hover:bg-legal-800;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border border-legal-900/25 px-6 py-3.5 text-[13px] font-semibold uppercase tracking-[0.12em] text-legal-900 transition-colors duration-200 hover:border-legal-900 hover:bg-legal-900 hover:text-sand-50;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 bg-gold-700 px-6 py-3.5 text-[13px] font-semibold uppercase tracking-[0.12em] text-white transition-colors duration-200 hover:bg-gold-800;
+  }
+
+  .link-underline {
+    @apply relative inline-flex items-center gap-1.5 text-[13px] font-semibold uppercase tracking-[0.1em] text-legal-900 after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-gold-600 after:transition-transform hover:after:scale-x-100;
+  }
+
+  .prose-legal {
+    @apply text-[15.5px] leading-[1.85] text-legal-800/85;
+  }
+
+  .prose-legal p {
+    @apply mb-5;
+  }
+
+  .prose-legal strong {
+    @apply font-semibold text-legal-900;
+  }
+}
+
+.chat-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #c8d6e5 transparent;
+}
+
+.chat-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: #c8d6e5;
+  border-radius: 999px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.4s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-rise {
+    animation: none;
+  }
+}
